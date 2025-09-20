@@ -1,0 +1,140 @@
+/* Client Table Styles */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.add-client-btn {
+    background: var(--main-color);
+    padding: 0.6rem 1rem;
+    color: #fff;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-client-btn:hover {
+    background: var(--main-color-dark);
+}
+
+table {
+    border-collapse: collapse;
+}
+
+thead tr {
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+thead td {
+    font-weight: 700;
+}
+
+td {
+    padding: .5rem 1rem;
+    font-size: .9rem;
+    color: #222;
+}
+
+th {
+    padding: 1rem;
+    text-align: left;
+    color: var(--text-grey);
+}
+
+tr td:last-child {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.client-info .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-right: 1rem;
+}
+
+.client-info h4 {
+    font-size: .95rem;
+    margin-bottom: 0.2rem;
+}
+
+.client-info small {
+    color: var(--text-grey);
+}
+
+.status {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #d3ffd8;
+    color: #2fb344;
+}
+
+.status.pending {
+    background: #fff4d3;
+    color: #ffc107;
+}
+
+.status.inactive {
+    background: #ffe5e5;
+    color: #dc3545;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.actions span {
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.actions .la-edit {
+    color: var(--main-color);
+}
+
+.actions .la-trash {
+    color: #dc3545;
+}
+
+@media only screen and (max-width: 1200px) {
+    td {
+        padding: 0.5rem;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .client-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .client-info img {
+        margin: 0 auto;
+    }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Add New Student - LMS Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <!-- Sidebar content same as admin.html -->
+        <div class="side-header">
+            <h3>L<span>MS</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                <h4>Admin Name</h4>
+                <small>Administrator</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="admin.html">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="add-student.html" class="active">
+                            <span class="las la-user-graduate"></span>
+                            <small>Students</small>
+                        </a>
+                    </li>
+                    <!-- Other menu items same as admin.html -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <!-- Header content same as admin.html -->
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                        <span class="las la-power-off"></span>
+                        <span><a href="../login.html">Logout</a></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-header">
+                <h1>Add New Student</h1>
+                <small>Home / Students / Add New</small>
+            </div>
+            
+            <div class="page-content">
+                <div class="form-container">
+                    <form class="add-form" id="addStudentForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" required placeholder="Enter full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" required placeholder="Enter email">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" required placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Student ID</label>
+                                <input type="text" required placeholder="Enter student ID">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Enrolled Courses</label>
+                                <select multiple required>
+                                    <option value="web">Web Development</option>
+                                    <option value="python">Python Programming</option>
+                                    <option value="java">Java Development</option>
+                                    <option value="data">Data Science</option>
+                                    <option value="ai">Artificial Intelligence</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Batch</label>
+                                <input type="text" required placeholder="Enter batch number">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Join Date</label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Address</label>
+                            <textarea rows="3" placeholder="Enter full address"></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Profile Image</label>
+                            <input type="file" accept="image/*">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">Add Student</button>
+                            <button type="button" class="cancel-btn" onclick="window.location.href='students.html'">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

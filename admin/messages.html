@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materials Management - LMS Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="materials.css">
+</head>
+<body>
+    <!-- Layout Container -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">LMS</h2>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar"></div>
+                <div class="user-info">
+                    <h4 class="user-name">Admin Name</h4>
+                    <p class="user-role">Administrator</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="courses.html" class="nav-item">
+                    <i class="fas fa-book"></i>
+                    <span>Courses</span>
+                </a>
+                <a href="trainers.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Trainers</span>
+                </a>
+                <a href="students.html" class="nav-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Students</span>
+                </a>
+                <a href="materials.html" class="nav-item active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Materials</span>
+                </a>
+                <a href="videos.html" class="nav-item">
+                    <i class="fas fa-video"></i>
+                    <span>Videos</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="notifications.html" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                
+                <div class="search-container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search materials..." class="search-input">
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification-icons">
+                        <button class="notification-btn">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">4</span>
+                        </button>
+                        <button class="notification-btn">
+                            <i class="fas fa-envelope"></i>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <a href="login.html" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <h1 class="page-title">Materials Management</h1>
+                    <p class="breadcrumb">Home / Materials</p>
+                </div>
+
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <h2><i class="fas fa-upload"></i> Upload New Material</h2>
+                    <form class="upload-form" id="uploadForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="materialTitle">Material Title</label>
+                                <input type="text" id="materialTitle" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="materialCategory">Category</label>
+                                <select id="materialCategory" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="python">Python</option>
+                                    <option value="sql">SQL</option>
+                                    <option value="django">Django</option>
+                                    <option value="powerbi">Power BI</option>
+                                    <option value="datascience">Data Science</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="materialDescription">Description</label>
+                                <textarea id="materialDescription" name="description" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="materialFile">Choose File</label>
+                                <input type="file" id="materialFile" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="upload-btn">
+                                    <i class="fas fa-upload"></i> Upload Material
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Python Materials -->
+                <section class="category-section">
+                    <div class="category-header">
+                        <h2><i class="fab fa-python"></i> Python</h2>
+                        <div class="category-actions">
+                            <select class="sort-select">
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                                <option>Name A-Z</option>
+                            </select>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>Python Fundamentals Guide</h3>
+                                <p>Comprehensive guide covering Python basics to advanced concepts</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-file"></i> PDF</span>
+                                    <span><i class="fas fa-weight"></i> 245 KB</span>
+                                    <span><i class="fas fa-calendar"></i> Sep 15, 2025</span>
+                                </div>
+                                <div class="material-actions">
+                                    <button class="download-btn" onclick="downloadFile('python-fundamentals-guide.pdf', 'Python Fundamentals Guide')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="edit-btn" onclick="editMaterial('python-fundamentals-guide', 'Python Fundamentals Guide', 'python', 'Comprehensive guide covering Python basics to advanced concepts')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="delete-btn" onclick="deleteMaterial('python-fundamentals-guide', 'Python Fundamentals Guide')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SQL Materials -->
+                <section class="category-section">
+                    <div class="category-header">
+                        <h2><i class="fas fa-database"></i> SQL</h2>
+                        <div class="category-actions">
+                            <select class="sort-select">
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                                <option>Name A-Z</option>
+                            </select>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>SQL Query Mastery</h3>
+                                <p>Advanced SQL queries and database optimization techniques</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-file"></i> DOCX</span>
+                                    <span><i class="fas fa-weight"></i> 180 KB</span>
+                                    <span><i class="fas fa-calendar"></i> Sep 12, 2025</span>
+                                </div>
+                                <div class="material-actions">
+                                    <button class="download-btn" onclick="downloadFile('sql-query-mastery.docx', 'SQL Query Mastery')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="edit-btn" onclick="editMaterial('sql-query-mastery', 'SQL Query Mastery', 'sql', 'Advanced SQL queries and database optimization techniques')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="delete-btn" onclick="deleteMaterial('sql-query-mastery', 'SQL Query Mastery')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Django Materials -->
+                <section class="category-section">
+                    <div class="category-header">
+                        <h2><i class="fab fa-python"></i> Django</h2>
+                        <div class="category-actions">
+                            <select class="sort-select">
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                                <option>Name A-Z</option>
+                            </select>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-file-powerpoint"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>Django Project Structure</h3>
+                                <p>Best practices for organizing Django projects</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-file"></i> PPTX</span>
+                                    <span><i class="fas fa-weight"></i> 320 KB</span>
+                                    <span><i class="fas fa-calendar"></i> Sep 10, 2025</span>
+                                </div>
+                                <div class="material-actions">
+                                    <button class="download-btn" onclick="downloadFile('django-project-structure.pptx', 'Django Project Structure')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="edit-btn" onclick="editMaterial('django-project-structure', 'Django Project Structure', 'django', 'Best practices for organizing Django projects')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="delete-btn" onclick="deleteMaterial('django-project-structure', 'Django Project Structure')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Power BI Materials -->
+                <section class="category-section">
+                    <div class="category-header">
+                        <h2><i class="fas fa-chart-bar"></i> Power BI</h2>
+                        <div class="category-actions">
+                            <select class="sort-select">
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                                <option>Name A-Z</option>
+                            </select>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>Power BI Dashboard Examples</h3>
+                                <p>Sample dashboards and visualization techniques</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-file"></i> PDF</span>
+                                    <span><i class="fas fa-weight"></i> 420 KB</span>
+                                    <span><i class="fas fa-calendar"></i> Sep 08, 2025</span>
+                                </div>
+                                <div class="material-actions">
+                                    <button class="download-btn" onclick="downloadFile('powerbi-dashboard-examples.pdf', 'Power BI Dashboard Examples')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="edit-btn" onclick="editMaterial('powerbi-dashboard-examples', 'Power BI Dashboard Examples', 'powerbi', 'Sample dashboards and visualization techniques')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="delete-btn" onclick="deleteMaterial('powerbi-dashboard-examples', 'Power BI Dashboard Examples')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Science Materials -->
+                <section class="category-section">
+                    <div class="category-header">
+                        <h2><i class="fas fa-brain"></i> Data Science</h2>
+                        <div class="category-actions">
+                            <select class="sort-select">
+                                <option>Newest First</option>
+                                <option>Oldest First</option>
+                                <option>Name A-Z</option>
+                            </select>
+                            <button class="view-all-btn">View All</button>
+                        </div>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-file-archive"></i>
+                            </div>
+                            <div class="material-info">
+                                <h3>Data Science Toolkit</h3>
+                                <p>Essential tools and libraries for data science</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-file"></i> ZIP</span>
+                                    <span><i class="fas fa-weight"></i> 1.2 MB</span>
+                                    <span><i class="fas fa-calendar"></i> Sep 05, 2025</span>
+                                </div>
+                                <div class="material-actions">
+                                    <button class="download-btn" onclick="downloadFile('data-science-toolkit.zip', 'Data Science Toolkit')">
+                                        <i class="fas fa-download"></i> Download
+                                    </button>
+                                    <button class="edit-btn" onclick="editMaterial('data-science-toolkit', 'Data Science Toolkit', 'datascience', 'Essential tools and libraries for data science')">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="delete-btn" onclick="deleteMaterial('data-science-toolkit', 'Data Science Toolkit')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Material</h2>
+                <span class="close" onclick="closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="editTitle">Material Title</label>
+                        <input type="text" id="editTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategory">Category</label>
+                        <select id="editCategory" name="category" required>
+                            <option value="python">Python</option>
+                            <option value="sql">SQL</option>
+                            <option value="django">Django</option>
+                            <option value="powerbi">Power BI</option>
+                            <option value="datascience">Data Science</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Description</label>
+                        <textarea id="editDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="cancel-btn" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="save-btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content delete-modal">
+            <div class="modal-header delete-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h2>
+                <span class="close" onclick="closeDeleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete "<span id="deleteFileName"></span>"?</p>
+                <p class="warning-text">This action cannot be undone.</p>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="closeDeleteModal()">Cancel</button>
+                    <button type="button" class="delete-confirm-btn" onclick="confirmDelete()">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="messageContainer" class="message-container"></div>
+
+    <script>
+        // Global variables
+        let currentEditId = '';
+        let currentDeleteId = '';
+        let currentDeleteName = '';
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+
+        // Upload form handler
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            
+            // Simulate upload process
+            showMessage('Material uploaded successfully!', 'success');
+            this.reset();
+        });
+
+        // Download functionality
+        function downloadFile(filename, materialName) {
+            // Create sample content for download
+            const content = `${materialName}\n\nThis is a sample ${filename.split('.').pop().toUpperCase()} file for educational purposes.\n\nGenerated on: ${new Date().toLocaleDateString()}\n\nLMS Material Management System`;
+            
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            URL.revokeObjectURL(url);
+            
+            showMessage(`"${materialName}" downloaded successfully!`, 'success');
+        }
+
+        // Edit functionality
+        function editMaterial(id, title, category, description) {
+            currentEditId = id;
+            
+            document.getElementById('editTitle').value = title;
+            document.getElementById('editCategory').value = category;
+            document.getElementById('editDescription').value = description;
+            
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            currentEditId = '';
+        }
+
+        // Edit form handler
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('editTitle').value;
+            const category = document.getElementById('editCategory').value;
+            const description = document.getElementById('editDescription').value;
+            
+            // Here you would normally send the data to your server
+            console.log('Updating material:', {
+                id: currentEditId,
+                title,
+                category,
+                description
+            });
+            
+            showMessage(`"${title}" updated successfully!`, 'success');
+            closeEditModal();
+        });
+
+        // Delete functionality
+        function deleteMaterial(id, name) {
+            currentDeleteId = id;
+            currentDeleteName = name;
+            
+            document.getElementById('deleteFileName').textContent = name;
+            document.getElementById('deleteModal').style.display = 'block';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            currentDeleteId = '';
+            currentDeleteName = '';
+        }
+
+        function confirmDelete() {
+            // Here you would normally send the delete request to your server
+            console.log('Deleting material:', currentDeleteId);
+            
+            showMessage(`"${currentDeleteName}" deleted successfully!`, 'success');
+            closeDeleteModal();
+            
+            // Remove the material card from the UI
+            // This is just for demo purposes
+            // In a real app, you'd refresh the data or remove the specific element
+        }
+
+        // Message system
+        function showMessage(message, type = 'info') {
+            const messageContainer = document.getElementById('messageContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message message-${type}`;
+            messageDiv.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="message-close">&times;</button>
+            `;
+            
+            messageContainer.appendChild(messageDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentElement) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const editModal = document.getElementById('editModal');
+            const deleteModal = document.getElementById('deleteModal');
+            
+            if (e.target === editModal) {
+                closeEditModal();
+            }
+            if (e.target === deleteModal) {
+                closeDeleteModal();
+            }
+        });
+
+        // Search functionality
+        document.querySelector('.search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const materialCards = document.querySelectorAll('.material-card');
+            
+            materialCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

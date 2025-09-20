@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Analytics Dashboard - LMS Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="analytics.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar and Header (same as before) -->
+
+    <div class="main-content">
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <div class="date-range">
+                        <select id="dateRange">
+                            <option value="7">Last 7 days</option>
+                            <option value="30">Last 30 days</option>
+                            <option value="90">Last 3 months</option>
+                            <option value="365">Last year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                        <span class="las la-power-off"></span>
+                        <span><a href="../login.html">Logout</a></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-header">
+                <h1>Analytics Dashboard</h1>
+                <small>Home / Analytics</small>
+            </div>
+            
+            <div class="page-content">
+                <!-- Quick Stats Cards (same as before) -->
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Enrollment Trends -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Student Enrollment Trends</h3>
+                            <div class="chart-actions">
+                                <button class="chart-filter active" data-period="daily">Daily</button>
+                                <button class="chart-filter" data-period="weekly">Weekly</button>
+                                <button class="chart-filter" data-period="monthly">Monthly</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="enrollmentChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Course Performance -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Course Performance</h3>
+                            <select class="chart-select">
+                                <option value="completion">Completion Rate</option>
+                                <option value="satisfaction">Satisfaction</option>
+                                <option value="engagement">Engagement</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="coursePerformanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Student Demographics -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Student Demographics</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="demographicsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Popular Courses -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Most Popular Courses</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="popularCoursesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Learning Time Distribution -->
+                    <div class="chart-card full-width">
+                        <div class="chart-header">
+                            <h3>Learning Time Distribution</h3>
+                            <div class="chart-actions">
+                                <button class="chart-filter active" data-type="weekday">Weekday</button>
+                                <button class="chart-filter" data-type="weekend">Weekend</button>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="timeDistributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Enrollment Trends Chart
+        const enrollmentCtx = document.getElementById('enrollmentChart').getContext('2d');
+        const enrollmentData = {
+            daily: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                data: [50, 60, 55, 70, 80, 65, 75]
+            },
+            weekly: {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                data: [420, 520, 610, 700]
+            },
+            monthly: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                data: [450, 520, 480, 680, 750, 820]
+            }
+        };
+
+        let enrollmentChart = new Chart(enrollmentCtx, {
+            type: 'line',
+            data: {
+                labels: enrollmentData.daily.labels,
+                datasets: [{
+                    label: 'New Enrollments',
+                    data: enrollmentData.daily.data,
+                    borderColor: '#22BAA0',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(34, 186, 160, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // Update chart on button click
+        document.querySelectorAll('.chart-actions .chart-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chart-actions .chart-filter').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const period = btn.dataset.period;
+                if (enrollmentData[period]) {
+                    enrollmentChart.data.labels = enrollmentData[period].labels;
+                    enrollmentChart.data.datasets[0].data = enrollmentData[period].data;
+                    enrollmentChart.update();
+                }
+            });
+        });
+
+        // Other charts (same as before)...
+
+        // Course Performance Chart
+        const performanceCtx = document.getElementById('coursePerformanceChart').getContext('2d');
+        new Chart(performanceCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Python', 'SQL', 'Django', 'Power BI', 'Data Science'],
+                datasets: [{
+                    label: 'Completion Rate',
+                    data: [95, 89, 85, 92, 88],
+                    borderColor: '#22BAA0',
+                    backgroundColor: 'rgba(34, 186, 160, 0.2)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: { beginAtZero: true, max: 100 }
+                }
+            }
+        });
+
+        // Demographics Chart
+        const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+        new Chart(demographicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['18-24', '25-34', '35-44', '45+'],
+                datasets: [{
+                    data: [35, 40, 15, 10],
+                    backgroundColor: ['#22BAA0','#11A8C3','#F6D433','#F25656']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'right' } }
+            }
+        });
+
+        // Popular Courses Chart
+        const coursesCtx = document.getElementById('popularCoursesChart').getContext('2d');
+        new Chart(coursesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Python', 'SQL', 'Django', 'Power BI', 'Data Science'],
+                datasets: [{
+                    label: 'Active Students',
+                    data: [850, 720, 680, 590, 820],
+                    backgroundColor: '#22BAA0'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Time Distribution Chart
+        const timeCtx = document.getElementById('timeDistributionChart').getContext('2d');
+        const timeData = {
+            weekday: [120, 450, 280, 320, 580, 420, 180],
+            weekend: [80, 300, 200, 250, 400, 300, 120]
+        };
+        let timeChart = new Chart(timeCtx, {
+            type: 'line',
+            data: {
+                labels: ['6AM', '9AM', '12PM', '3PM', '6PM', '9PM', '12AM'],
+                datasets: [{
+                    label: 'Active Users',
+                    data: timeData.weekday,
+                    borderColor: '#22BAA0',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(34, 186, 160, 0.1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'top' } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Toggle weekday/weekend
+        document.querySelectorAll('[data-type]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('[data-type]').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const type = btn.dataset.type;
+                timeChart.data.datasets[0].data = timeData[type];
+                timeChart.update();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Add New Course - LMS Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="forms.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <!-- Sidebar content same as admin.html -->
+        <div class="side-header">
+            <h3>L<span>MS</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                <h4>Admin Name</h4>
+                <small>Administrator</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="admin.html">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="courses.html" class="active">
+                            <span class="las la-book"></span>
+                            <small>Courses</small>
+                        </a>
+                    </li>
+                    <!-- Other menu items same as admin.html -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <!-- Header content same as admin.html -->
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                        <span class="las la-power-off"></span>
+                        <span><a href="../login.html">Logout</a></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-header">
+                <h1>Add New Course</h1>
+                <small>Home / Courses / Add New</small>
+            </div>
+            
+            <div class="page-content">
+                <div class="form-container">
+                    <form class="add-form" id="addCourseForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Course Title</label>
+                                <input type="text" required placeholder="Enter course title">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Course Code</label>
+                                <input type="text" required placeholder="Enter course code">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select required>
+                                    <option value="">Select Category</option>
+                                    <option value="development">Development</option>
+                                    <option value="design">Design</option>
+                                    <option value="marketing">Marketing</option>
+                                    <option value="business">Business</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Duration (Weeks)</label>
+                                <input type="number" required placeholder="Enter duration in weeks">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Price ($)</label>
+                                <input type="number" step="0.01" required placeholder="Enter course price">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Maximum Students</label>
+                                <input type="number" required placeholder="Enter max students">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Course Description</label>
+                            <textarea rows="4" required placeholder="Enter course description"></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Requirements</label>
+                            <textarea rows="3" placeholder="Enter course requirements"></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Course Image</label>
+                            <input type="file" accept="image/*">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Course Material Files</label>
+                            <input type="file" multiple>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">Add Course</button>
+                            <button type="button" class="cancel-btn" onclick="window.location.href='courses.html'">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

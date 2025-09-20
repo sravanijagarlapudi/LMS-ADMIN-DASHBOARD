@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Course Videos - LMS Admin</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="videos.css">
+  <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+  <style>
+    .video-thumbnail img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-content">
+    <main>
+      <div class="page-header">
+        <h1>Course Videos</h1>
+        <small>Home / Videos</small>
+      </div>
+
+      <div class="page-content">
+        <!-- Upload Section -->
+        <div class="upload-section">
+          <h2>Upload New Video</h2>
+          <form id="videoUploadForm" class="upload-form">
+            <div class="form-group">
+              <label>Course Category</label>
+              <select required id="courseCategory">
+                <option value="">Select Category</option>
+                <option value="python">Python</option>
+                <option value="sql">SQL</option>
+                <option value="django">Django</option>
+                <option value="powerbi">Power BI</option>
+                <option value="datascience">Data Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Video Title</label>
+              <input type="text" id="videoTitle" required placeholder="Enter video title">
+            </div>
+            <div class="form-group">
+              <label>Video Description</label>
+              <textarea id="videoDescription" rows="3" placeholder="Enter video description"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Upload Video</label>
+              <input type="file" id="videoFile" accept="video/*" required>
+            </div>
+            <div class="form-group">
+              <label>Thumbnail Image</label>
+              <input type="file" id="thumbnailFile" accept="image/*">
+            </div>
+            <button type="submit" class="upload-btn">Upload Video</button>
+          </form>
+        </div>
+
+        <!-- Video Categories -->
+        <div class="video-categories">
+          <div class="category-section" id="python-section">
+            <div class="category-header">
+              <h2><span class="lab la-python"></span> Python</h2>
+            </div>
+            <div class="video-grid"></div>
+          </div>
+
+          <div class="category-section" id="sql-section">
+            <div class="category-header">
+              <h2><span class="las la-database"></span> SQL</h2>
+            </div>
+            <div class="video-grid"></div>
+          </div>
+
+          <div class="category-section" id="django-section">
+            <div class="category-header">
+              <h2><span class="lab la-django"></span> Django</h2>
+            </div>
+            <div class="video-grid"></div>
+          </div>
+
+          <div class="category-section" id="powerbi-section">
+            <div class="category-header">
+              <h2><span class="las la-chart-bar"></span> Power BI</h2>
+            </div>
+            <div class="video-grid"></div>
+          </div>
+
+          <div class="category-section" id="datascience-section">
+            <div class="category-header">
+              <h2><span class="las la-brain"></span> Data Science</h2>
+            </div>
+            <div class="video-grid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("videoUploadForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const category = document.getElementById("courseCategory").value;
+      const title = document.getElementById("videoTitle").value;
+      const desc = document.getElementById("videoDescription").value;
+      const videoFile = document.getElementById("videoFile").files[0];
+      const thumbFile = document.getElementById("thumbnailFile").files[0];
+
+      if (!category || !title || !videoFile) {
+        alert("Please fill all required fields!");
+        return;
+      }
+
+      // Create video card
+      const card = document.createElement("div");
+      card.classList.add("video-card");
+
+      const thumbnailDiv = document.createElement("div");
+      thumbnailDiv.classList.add("video-thumbnail");
+
+      const img = document.createElement("img");
+      if (thumbFile) {
+        img.src = URL.createObjectURL(thumbFile);
+      } else {
+        img.src = "../img/default-thumbnail.jpg"; // fallback image
+      }
+
+      thumbnailDiv.appendChild(img);
+
+      const infoDiv = document.createElement("div");
+      infoDiv.classList.add("video-info");
+
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+
+      const p = document.createElement("p");
+      p.textContent = desc;
+
+      infoDiv.appendChild(h3);
+      infoDiv.appendChild(p);
+
+      card.appendChild(thumbnailDiv);
+      card.appendChild(infoDiv);
+
+      // Append to the correct category section
+      document.querySelector(`#${category}-section .video-grid`).appendChild(card);
+
+      // Reset form
+      document.getElementById("videoUploadForm").reset();
+      alert("Video uploaded successfully (demo only, not saved permanently).");
+    });
+  </script>
+</body>
+</html>

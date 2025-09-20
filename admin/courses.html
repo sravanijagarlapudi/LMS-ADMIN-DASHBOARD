@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Course Management - LMS Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="courses.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
+<body>
+    <script src="courses.js"></script>
+    <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>L<span>MS</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                <h4>Admin Name</h4>
+                <small>Administrator</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="admin.html">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="courses.html" class="active">
+                            <span class="las la-book"></span>
+                            <small>Courses</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="students.html">
+                            <span class="las la-user-graduate"></span>
+                            <small>Students</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="trainers.html">
+                            <span class="las la-chalkboard-teacher"></span>
+                            <small>Trainers</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="analytics.html">
+                            <span class="las la-chart-bar"></span>
+                            <small>Analytics</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="settings.html">
+                            <span class="las la-cog"></span>
+                            <small>Settings</small>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <div class="search-bar">
+                        <span class="las la-search"></span>
+                        <input type="search" placeholder="Search courses...">
+                    </div>
+                    
+                    <div class="notify-icon">
+                        <span class="las la-bell"></span>
+                        <span class="notify">3</span>
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                        
+                        <span class="las la-power-off"></span>
+                        <span>Logout</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-header">
+                <h1>Course Management</h1>
+                <small>Home / Courses</small>
+            </div>
+            
+            <div class="page-content">
+                <!-- Course Statistics -->
+                <div class="course-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="las la-book-open"></span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>7</h3>
+                            <p>Active Courses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="las la-user-graduate"></span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>248</h3>
+                            <p>Enrolled Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="las la-chalkboard-teacher"></span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Active Trainers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <span class="las la-certificate"></span>
+                        </div>
+                        <div class="stat-info">
+                            <h3>156</h3>
+                            <p>Certifications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Actions -->
+                <div class="course-actions">
+                    <button class="add-course-btn">
+                        <span class="las la-plus"></span>
+                        Add New Course
+                    </button>
+                    
+                    <div class="action-filters">
+                        <select class="filter-select">
+                            <option>All Categories</option>
+                            <option>Programming</option>
+                            <option>Web Development</option>
+                            <option>Data Science</option>
+                            <option>Database</option>
+                        </select>
+                        
+                        <select class="sort-select">
+                            <option>Sort by Date</option>
+                            <option>Sort by Name</option>
+                            <option>Sort by Students</option>
+                            <option>Sort by Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Courses Grid -->
+                <div class="courses-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card">
+                        <div class="course-banner" style="background-image: url('../img/python-course.jpg')">
+                            <span class="course-badge active">Active</span>
+                            <div class="banner-stats">
+                                <span><i class="las la-user-graduate"></i> 45 Students</span>
+                                <span><i class="las la-star"></i> 4.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-content">
+                            <div class="course-info">
+                                <h3>Python Programming</h3>
+                                <p>Complete Python programming from basics to advanced</p>
+                            </div>
+                            
+                            <div class="course-details">
+                                <div class="detail-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">12 Weeks</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Level:</span>
+                                    <span class="value">Beginner to Advanced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="price">$399</div>
+                                <div class="actions">
+                                    <button class="edit-btn" title="Edit Course">
+                                        <span class="las la-edit"></span>
+                                    </button>
+                                    <button class="view-btn" title="View Course">
+                                        <span class="las la-eye"></span>
+                                    </button>
+                                    <button class="delete-btn" title="Delete Course">
+                                        <span class="las la-trash"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-card">
+                        <div class="course-banner" style="background-image: url('../img/mysql-course.jpg')">
+                            <span class="course-badge active">Active</span>
+                            <div class="banner-stats">
+                                <span><i class="las la-user-graduate"></i> 32 Students</span>
+                                <span><i class="las la-star"></i> 4.6</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-content">
+                            <div class="course-info">
+                                <h3>MySQL Database</h3>
+                                <p>Master database design and SQL queries</p>
+                            </div>
+                            
+                            <div class="course-details">
+                                <div class="detail-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">8 Weeks</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Level:</span>
+                                    <span class="value">Intermediate</span>
+                                </div>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="price">$299</div>
+                                <div class="actions">
+                                    <button class="edit-btn" title="Edit Course">
+                                        <span class="las la-edit"></span>
+                                    </button>
+                                    <button class="view-btn" title="View Course">
+                                        <span class="las la-eye"></span>
+                                    </button>
+                                    <button class="delete-btn" title="Delete Course">
+                                        <span class="las la-trash"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-card">
+                        <div class="course-banner" style="background-image: url('../img/django-course.jpg')">
+                            <span class="course-badge upcoming">Upcoming</span>
+                            <div class="banner-stats">
+                                <span><i class="las la-user-graduate"></i> 28 Students</span>
+                                <span><i class="las la-star"></i> 4.9</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-content">
+                            <div class="course-info">
+                                <h3>Django Web Development</h3>
+                                <p>Build powerful web applications with Django</p>
+                            </div>
+                            
+                            <div class="course-details">
+                                <div class="detail-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">10 Weeks</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Level:</span>
+                                    <span class="value">Advanced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="price">$499</div>
+                                <div class="actions">
+                                    <button class="edit-btn" title="Edit Course">
+                                        <span class="las la-edit"></span>
+                                    </button>
+                                    <button class="view-btn" title="View Course">
+                                        <span class="las la-eye"></span>
+                                    </button>
+                                    <button class="delete-btn" title="Delete Course">
+                                        <span class="las la-trash"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 4 -->
+                    <div class="course-card">
+                        <div class="course-banner" style="background-image: url('../img/web-dev-course.jpg')">
+                            <span class="course-badge active">Active</span>
+                            <div class="banner-stats">
+                                <span><i class="las la-user-graduate"></i> 56 Students</span>
+                                <span><i class="las la-star"></i> 4.9</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-content">
+                            <div class="course-info">
+                                <h3>Web Development (HTML, CSS, JS)</h3>
+                                <p>Complete front-end web development course</p>
+                            </div>
+                            
+                            <div class="course-details">
+                                <div class="detail-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">16 Weeks</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Level:</span>
+                                    <span class="value">Beginner to Advanced</span>
+                                </div>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="price">$599</div>
+                                <div class="actions">
+                                    <button class="edit-btn" title="Edit Course">
+                                        <span class="las la-edit"></span>
+                                    </button>
+                                    <button class="view-btn" title="View Course">
+                                        <span class="las la-eye"></span>
+                                    </button>
+                                    <button class="delete-btn" title="Delete Course">
+                                        <span class="las la-trash"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 5 -->
+                    <div class="course-card">
+                        <div class="course-banner" style="background-image: url('../img/data-science-course.jpg')">
+                            <span class="course-badge active">Active</span>
+                            <div class="banner-stats">
+                                <span><i class="las la-user-graduate"></i> 42 Students</span>
+                                <span><i class="las la-star"></i> 4.8</span>
+                            </div>
+                        </div>
+                        
+                        <div class="course-content">
+                            <div class="course-info">
+                                <h3>Data Science Fundamentals</h3>
+                                <p>Master data analysis and machine learning</p>
+                            </div>
+                            
+                            <div class="course-details">
+                                <div class="detail-item">
+                                    <span class="label">Duration:</span>
+                                    <span class="value">14 Weeks</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Level:</span>
+                                    <span class="value">Intermediate</span>
+                                </div>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="price">$699</div>
+                                <div class="actions">
+                                    <button class="edit-btn" title="Edit Course">
+                                        <span class="las la-edit"></span>
+                                    </button>
+                                    <button class="view-btn" title="View Course">
+                                        <span class="las la-eye"></span>
+                                    </button>
+                                    <button class="delete-btn" title="Delete Course">
+                                        <span class="las la-trash"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn">«</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">»</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <title>Course Materials - LMS Admin</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="materials.css">
+    <link rel="stylesheet" href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle">
+    <div class="sidebar">
+        <div class="side-header">
+            <h3>L<span>MS</span></h3>
+        </div>
+        
+        <div class="side-content">
+            <div class="profile">
+                <div class="profile-img bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                <h4>Admin Name</h4>
+                <small>Administrator</small>
+            </div>
+
+            <div class="side-menu">
+                <ul>
+                    <li>
+                       <a href="admin.html">
+                            <span class="las la-home"></span>
+                            <small>Dashboard</small>
+                        </a>
+                    </li>
+                    <li>
+                       <a href="materials.html" class="active">
+                            <span class="las la-file-alt"></span>
+                            <small>Materials</small>
+                        </a>
+                    </li>
+                    <!-- Other menu items -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <div class="header-content">
+                <label for="menu-toggle">
+                    <span class="las la-bars"></span>
+                </label>
+                
+                <div class="header-menu">
+                    <div class="search-bar">
+                        <span class="las la-search"></span>
+                        <input type="search" placeholder="Search materials">
+                    </div>
+                    
+                    <div class="user">
+                        <div class="bg-img" style="background-image: url(../img/profile.jpeg)"></div>
+                        <span class="las la-power-off"></span>
+                        <span><a href="../login.html">Logout</a></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="page-header">
+                <h1>Course Materials</h1>
+                <small>Home / Materials</small>
+            </div>
+            
+            <div class="page-content">
+                <!-- Upload Section -->
+                <div class="upload-section">
+                    <h2>Upload New Material</h2>
+                    <form id="materialUploadForm" class="upload-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Course Category</label>
+                                <select required id="courseCategory">
+                                    <option value="">Select Category</option>
+                                    <option value="python">Python</option>
+                                    <option value="sql">SQL</option>
+                                    <option value="django">Django</option>
+                                    <option value="powerbi">Power BI</option>
+                                    <option value="datascience">Data Science</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Material Title</label>
+                                <input type="text" required placeholder="Enter material title">
+                            </div>
+                            <div class="form-group">
+                                <label>Material Type</label>
+                                <select required>
+                                    <option value="">Select Type</option>
+                                    <option value="pdf">PDF Document</option>
+                                    <option value="ppt">Presentation</option>
+                                    <option value="doc">Word Document</option>
+                                    <option value="code">Code Sample</option>
+                                    <option value="exercise">Exercise Files</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea rows="3" placeholder="Enter material description"></textarea>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Upload Files</label>
+                                <input type="file" multiple required>
+                            </div>
+                        </div>
+                        <button type="submit" class="upload-btn">Upload Material</button>
+                    </form>
+                </div>
+
+                <!-- Material Categories -->
+                <div class="material-categories">
+                    <!-- Python Materials -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2><span class="lab la-python"></span> Python</h2>
+                            <div class="category-actions">
+                                <select class="sort-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="name">Name A-Z</option>
+                                </select>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid">
+                            <div class="material-card">
+                                <div class="material-icon">
+                                    <span class="las la-file-pdf"></span>
+                                </div>
+                                <div class="material-info">
+                                    <h3>Python Fundamentals Guide</h3>
+                                    <p>Comprehensive guide covering Python basics to advanced concepts</p>
+                                    <div class="material-meta">
+                                        <span><i class="las la-file"></i> PDF</span>
+                                        <span><i class="las la-download"></i> 245</span>
+                                        <span><i class="las la-clock"></i> Sep 15, 2025</span>
+                                    </div>
+                                    <div class="material-actions">
+                                        <button class="download-btn"><span class="las la-download"></span> Download</button>
+                                        <button class="edit-btn"><span class="las la-edit"></span></button>
+                                        <button class="delete-btn"><span class="las la-trash"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more Python material cards -->
+                        </div>
+                    </div>
+
+                    <!-- SQL Materials -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2><span class="las la-database"></span> SQL</h2>
+                            <div class="category-actions">
+                                <select class="sort-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="name">Name A-Z</option>
+                                </select>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid">
+                            <div class="material-card">
+                                <div class="material-icon">
+                                    <span class="las la-file-powerpoint"></span>
+                                </div>
+                                <div class="material-info">
+                                    <h3>SQL Query Mastery</h3>
+                                    <p>Advanced SQL queries and database optimization techniques</p>
+                                    <div class="material-meta">
+                                        <span><i class="las la-file"></i> PPT</span>
+                                        <span><i class="las la-download"></i> 189</span>
+                                        <span><i class="las la-clock"></i> Sep 14, 2025</span>
+                                    </div>
+                                    <div class="material-actions">
+                                        <button class="download-btn"><span class="las la-download"></span> Download</button>
+                                        <button class="edit-btn"><span class="las la-edit"></span></button>
+                                        <button class="delete-btn"><span class="las la-trash"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more SQL material cards -->
+                        </div>
+                    </div>
+
+                    <!-- Django Materials -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2><span class="lab la-django"></span> Django</h2>
+                            <div class="category-actions">
+                                <select class="sort-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="name">Name A-Z</option>
+                                </select>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid">
+                            <div class="material-card">
+                                <div class="material-icon">
+                                    <span class="las la-file-code"></span>
+                                </div>
+                                <div class="material-info">
+                                    <h3>Django Project Structure</h3>
+                                    <p>Best practices for organizing Django projects</p>
+                                    <div class="material-meta">
+                                        <span><i class="las la-file"></i> Code</span>
+                                        <span><i class="las la-download"></i> 156</span>
+                                        <span><i class="las la-clock"></i> Sep 13, 2025</span>
+                                    </div>
+                                    <div class="material-actions">
+                                        <button class="download-btn"><span class="las la-download"></span> Download</button>
+                                        <button class="edit-btn"><span class="las la-edit"></span></button>
+                                        <button class="delete-btn"><span class="las la-trash"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more Django material cards -->
+                        </div>
+                    </div>
+
+                    <!-- Power BI Materials -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2><span class="las la-chart-bar"></span> Power BI</h2>
+                            <div class="category-actions">
+                                <select class="sort-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="name">Name A-Z</option>
+                                </select>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid">
+                            <div class="material-card">
+                                <div class="material-icon">
+                                    <span class="las la-file-excel"></span>
+                                </div>
+                                <div class="material-info">
+                                    <h3>Power BI Dashboard Examples</h3>
+                                    <p>Sample dashboards and visualization techniques</p>
+                                    <div class="material-meta">
+                                        <span><i class="las la-file"></i> PBIX</span>
+                                        <span><i class="las la-download"></i> 203</span>
+                                        <span><i class="las la-clock"></i> Sep 12, 2025</span>
+                                    </div>
+                                    <div class="material-actions">
+                                        <button class="download-btn"><span class="las la-download"></span> Download</button>
+                                        <button class="edit-btn"><span class="las la-edit"></span></button>
+                                        <button class="delete-btn"><span class="las la-trash"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more Power BI material cards -->
+                        </div>
+                    </div>
+
+                    <!-- Data Science Materials -->
+                    <div class="category-section">
+                        <div class="category-header">
+                            <h2><span class="las la-brain"></span> Data Science</h2>
+                            <div class="category-actions">
+                                <select class="sort-select">
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="name">Name A-Z</option>
+                                </select>
+                                <button class="view-all-btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="materials-grid">
+                            <div class="material-card">
+                                <div class="material-icon">
+                                    <span class="las la-file-archive"></span>
+                                </div>
+                                <div class="material-info">
+                                    <h3>Data Science Toolkit</h3>
+                                    <p>Essential tools and libraries for data science</p>
+                                    <div class="material-meta">
+                                        <span><i class="las la-file"></i> ZIP</span>
+                                        <span><i class="las la-download"></i> 178</span>
+                                        <span><i class="las la-clock"></i> Sep 11, 2025</span>
+                                    </div>
+                                    <div class="material-actions">
+                                        <button class="download-btn"><span class="las la-download"></span> Download</button>
+                                        <button class="edit-btn"><span class="las la-edit"></span></button>
+                                        <button class="delete-btn"><span class="las la-trash"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more Data Science material cards -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

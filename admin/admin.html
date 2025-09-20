@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1"
+    />
+    <title>LMS Admin Dashboard</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="admin.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://maxst.icons8.com/vue-static/landings/line-awesome/line-awesome/1.3.0/css/line-awesome.min.css"
+    />
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" />
+    <div class="sidebar">
+      <div class="side-header">
+        <h3>L<span>MS</span></h3>
+      </div>
+
+      <div class="side-content">
+        <div class="profile">
+          <div
+            class="profile-img bg-img"
+            style="background-image: url(../img/profile/admin.png)"
+          ></div>
+          <h4>Sravani Jagarlapudi</h4>
+          <small>Administrator</small>
+        </div>
+
+        <div class="side-menu">
+          <ul>
+            <li>
+              <a href="../index.html" class="active">
+                <span class="las la-home"></span>
+                <small>Dashboard</small>
+              </a>
+            </li>
+            <li>
+              <a href="add-trainer.html">
+                <span class="las la-chalkboard-teacher"></span>
+                <small>Trainers</small>
+              </a>
+            </li>
+            <li>
+              <a href="add-student.html">
+                <span class="las la-user-graduate"></span>
+                <small>Students</small>
+              </a>
+            </li>
+            <li>
+              <a href="courses.html">
+                <span class="las la-book"></span>
+                <small>Courses</small>
+              </a>
+            </li>
+            <li>
+              <a href="materials.html">
+                <span class="las la-file-alt"></span>
+                <small>Materials</small>
+              </a>
+            </li>
+            <li>
+              <a href="videos.html">
+                <span class="las la-video"></span>
+                <small>Videos</small>
+              </a>
+            </li>
+            <li>
+              <a href="analytics.html">
+                <span class="las la-chart-bar"></span>
+                <small>Analytics</small>
+              </a>
+            </li>
+            <li>
+              <a href="notifications.html">
+                <span class="las la-bell"></span>
+                <small>Notifications</small>
+              </a>
+            </li>
+            <li>
+              <a href="settings.html">
+                <span class="las la-cog"></span>
+                <small>Settings</small>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <header>
+        <div class="header-content">
+          <label for="menu-toggle">
+            <span class="las la-bars"></span>
+          </label>
+
+          <div class="header-menu">
+            <div class="search-bar">
+              <span class="las la-search"></span>
+              <input type="search" placeholder="Search" />
+            </div>
+
+            <a href="messages.html" class="notify-icon">
+              <span class="las la-envelope"></span>
+              <span class="notify">4</span>
+            </a>
+
+            <a href="notifications.html" class="notify-icon">
+              <span class="las la-bell"></span>
+              <span class="notify">3</span>
+            </a>
+
+            <div class="user">
+              <div
+                class="bg-img"
+                style="background-image: url(../img/profile/admin.png)"
+              ></div>
+              <span class="las la-power-off"></span>
+              <span><a href="../login.html">Logout</a></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <div class="page-header">
+          <h1>Admin Dashboard</h1>
+          <small>Admin / Dashboard</small>
+        </div>
+
+        <div class="page-content">
+          <!-- Quick Stats Cards -->
+          <div class="analytics">
+            <div class="card">
+              <div class="card-head">
+                <h2>12</h2>
+                <span class="las la-chalkboard-teacher"></span>
+              </div>
+              <div class="card-progress">
+                <small>Total Trainers</small>
+                <div class="card-indicator">
+                  <div class="indicator one" style="width: 60%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>248</h2>
+                <span class="las la-user-graduate"></span>
+              </div>
+              <div class="card-progress">
+                <small>Total Students</small>
+                <div class="card-indicator">
+                  <div class="indicator two" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>24</h2>
+                <span class="las la-book"></span>
+              </div>
+              <div class="card-progress">
+                <small>Active Courses</small>
+                <div class="card-indicator">
+                  <div class="indicator three" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>92%</h2>
+                <span class="las la-chart-line"></span>
+              </div>
+              <div class="card-progress">
+                <small>Performance</small>
+                <div class="card-indicator">
+                  <div class="indicator four" style="width: 92%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Client Records -->
+          <div class="records table-responsive">
+            <div class="record-header">
+              <h2>Recent Clients</h2>
+              <div class="add-record">
+                <button class="add-client-btn" id="addClientBtn">
+                  <span class="las la-plus"></span>
+                  Add Client
+                </button>
+              </div>
+            </div>
+            <div>
+              <table width="100%" id="clientsTable">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>CLIENT</th>
+                    <th>COMPANY</th>
+                    <th>STATUS</th>
+                    <th>ENROLLED COURSES</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="clientsTableBody">
+                  <tr>
+                    <td>#CLT001</td>
+                    <td>
+                      <div class="client-info">
+                        <div
+                          class="profile-pic bg-img"
+                          style="
+                            background-image: url(../img/profile/client1.png);
+                          "
+                        ></div>
+                        <div>
+                          <h4>Robert Wilson</h4>
+                          <small>robert@techcorp.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>TechCorp Solutions</td>
+                    <td><span class="status active">Active</span></td>
+                    <td>3</td>
+                    <td>
+                      <div class="actions">
+                        <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                        <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#CLT002</td>
+                    <td>
+                      <div class="client-info">
+                        <div
+                          class="profile-pic bg-img"
+                          style="
+                            background-image: url(../img/profile/client2.png);
+                          "
+                        ></div>
+                        <div>
+                          <h4>Emily Chen</h4>
+                          <small>emily@innovatech.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>InnovaTech Inc</td>
+                    <td><span class="status active">Active</span></td>
+                    <td>5</td>
+                    <td>
+                      <div class="actions">
+                        <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                        <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#CLT003</td>
+                    <td>
+                      <div class="client-info">
+                        <div
+                          class="profile-pic bg-img"
+                          style="
+                            background-image: url(../img/profile/client3.png);
+                          "
+                        ></div>
+                        <div>
+                          <h4>David Martinez</h4>
+                          <small>david@globallearn.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Global Learning Ltd</td>
+                    <td><span class="status pending">Pending</span></td>
+                    <td>2</td>
+                    <td>
+                      <div class="actions">
+                        <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                        <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#CLT004</td>
+                    <td>
+                      <div class="client-info">
+                        <div
+                          class="profile-pic bg-img"
+                          style="
+                            background-image: url(../img/profile/client4.png);
+                          "
+                        ></div>
+                        <div>
+                          <h4>Sarah Johnson</h4>
+                          <small>sarah@eduserve.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>EduServe Systems</td>
+                    <td><span class="status active">Active</span></td>
+                    <td>4</td>
+                    <td>
+                      <div class="actions">
+                        <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                        <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>#CLT005</td>
+                    <td>
+                      <div class="client-info">
+                        <div
+                          class="profile-pic bg-img"
+                          style="
+                            background-image: url(../img/profile/client5.png);
+                          "
+                        ></div>
+                        <div>
+                          <h4>Michael Chang</h4>
+                          <small>michael@futuretech.com</small>
+                        </div>
+                      </div>
+                    </td>
+                    <td>FutureTech Academy</td>
+                    <td><span class="status inactive">Inactive</span></td>
+                    <td>1</td>
+                    <td>
+                      <div class="actions">
+                        <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                        <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="records table-responsive">
+            <div class="record-header">
+              <h2>Quick Actions</h2>
+              <div class="action-buttons">
+                <button
+                  class="action-btn"
+                  onclick="window.location.href='add-trainer.html'"
+                >
+                  <span class="las la-plus"></span>
+                  Add New Trainer
+                </button>
+                <button
+                  class="action-btn"
+                  onclick="window.location.href='add-student.html'"
+                >
+                  <span class="las la-plus"></span>
+                  Add New Student
+                </button>
+                <button
+                  class="action-btn"
+                  onclick="window.location.href='add-course.html'"
+                >
+                  <span class="las la-plus"></span>
+                  Add New Course
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="records">
+            <div class="record-header">
+              <h2>Recent Activity</h2>
+            </div>
+            <div class="activity-list">
+              <!-- Activity items will go here -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const addClientBtn = document.getElementById('addClientBtn');
+        const clientsTableBody = document.getElementById('clientsTableBody');
+
+        let clientCounter = 6; // Start from CLT006
+
+        // Add Client functionality
+        addClientBtn.addEventListener('click', function() {
+          // Get basic client information
+          const clientName = prompt('Enter client name:');
+          if (!clientName) return;
+
+          const clientEmail = prompt('Enter client email:');
+          if (!clientEmail) return;
+
+          const clientCompany = prompt('Enter company name:');
+          if (!clientCompany) return;
+
+          // Add new client to table
+          addClientToTable({
+            id: `#CLT${String(clientCounter).padStart(3, '0')}`,
+            name: clientName,
+            email: clientEmail,
+            company: clientCompany,
+            status: 'active',
+            courses: '0'
+          });
+
+          clientCounter++;
+          alert('Client added successfully!');
+        });
+
+        function addClientToTable(clientData) {
+          const row = document.createElement('tr');
+          
+          row.innerHTML = `
+            <td>${clientData.id}</td>
+            <td>
+              <div class="client-info">
+                <div class="profile-pic bg-img" style="background-image: url(../img/profile/default-avatar.png);"></div>
+                <div>
+                  <h4>${clientData.name}</h4>
+                  <small>${clientData.email}</small>
+                </div>
+              </div>
+            </td>
+            <td>${clientData.company}</td>
+            <td><span class="status ${clientData.status}">${clientData.status.charAt(0).toUpperCase() + clientData.status.slice(1)}</span></td>
+            <td>${clientData.courses}</td>
+            <td>
+              <div class="actions">
+                <span class="las la-edit edit-client" style="cursor: pointer; color: #007bff; margin-right: 10px;"></span>
+                <span class="las la-trash delete-client" style="cursor: pointer; color: #dc3545;"></span>
+              </div>
+            </td>
+          `;
+
+          clientsTableBody.insertBefore(row, clientsTableBody.firstChild);
+        }
+
+        // Edit and Delete functionality using event delegation
+        document.addEventListener('click', function(e) {
+          // Edit Client
+          if (e.target.classList.contains('edit-client')) {
+            const row = e.target.closest('tr');
+            const currentName = row.querySelector('h4').textContent;
+            const currentEmail = row.querySelector('small').textContent;
+            const currentCompany = row.cells[2].textContent;
+            const currentCourses = row.cells[4].textContent;
+
+            // Get new values
+            const newName = prompt('Edit client name:', currentName);
+            if (newName === null) return; // User cancelled
+
+            const newEmail = prompt('Edit client email:', currentEmail);
+            if (newEmail === null) return; // User cancelled
+
+            const newCompany = prompt('Edit company name:', currentCompany);
+            if (newCompany === null) return; // User cancelled
+
+            const newCourses = prompt('Edit enrolled courses:', currentCourses);
+            if (newCourses === null) return; // User cancelled
+
+            // Update the row
+            if (newName) row.querySelector('h4').textContent = newName;
+            if (newEmail) row.querySelector('small').textContent = newEmail;
+            if (newCompany) row.cells[2].textContent = newCompany;
+            if (newCourses) row.cells[4].textContent = newCourses;
+
+            alert('Client updated successfully!');
+          }
+
+          // Delete Client
+          if (e.target.classList.contains('delete-client')) {
+            const row = e.target.closest('tr');
+            const clientName = row.querySelector('h4').textContent;
+            
+            if (confirm(`Are you sure you want to delete ${clientName}?`)) {
+              row.style.transition = 'opacity 0.3s ease';
+              row.style.opacity = '0';
+              
+              setTimeout(() => {
+                row.remove();
+                alert('Client deleted successfully!');
+              }, 300);
+            }
+          }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('input[type="search"]');
+        searchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          const rows = clientsTableBody.querySelectorAll('tr');
+          
+          rows.forEach(row => {
+            const clientName = row.querySelector('h4').textContent.toLowerCase();
+            const clientEmail = row.querySelector('small').textContent.toLowerCase();
+            const company = row.cells[2].textContent.toLowerCase();
+            
+            if (clientName.includes(searchTerm) || 
+                clientEmail.includes(searchTerm) || 
+                company.includes(searchTerm)) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
